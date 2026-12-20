@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PawFund Coach — fundraising that shelters can afford to run</title>
+<meta name="description" content="ML campaign coach for animal shelters. Static page, in-browser inference, zero running cost.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>🐾 PawFund Coach</h1>
+  <p class="tag">Draft a shelter campaign. Our model scores its chance of reaching the goal
+  and ranks the fixes that move the needle — all in your browser, at zero running cost.</p>
+  <p class="badge">Static hosting · in-browser ML · simulated donations · demo data is fictional</p>
+</header>
+
+<main>
+<section class="card" id="coach">
+  <h2>1 · Campaign coach (for shelters &amp; rescuers)</h2>
+  <form id="campaign-form">
+    <label>Campaign title <input name="title" value="Emergency surgery for Milo" maxlength="80"></label>
+    <label>Animal
+      <select name="species"><option value="dog">Dog</option><option value="cat">Cat</option><option value="other">Other</option></select></label>
+    <label>Need
+      <select name="need_type">
+        <option value="vet">Vet care</option><option value="food">Food</option>
+        <option value="rescue">Rescue operation</option><option value="shelter">Shelter costs</option>
+      </select></label>
+    <label>Goal (USD) <input name="goal_usd" type="number" min="10" max="100000" step="10" value="1800"></label>
+    <label>Duration (days) <input name="duration_days" type="number" min="3" max="120" value="30"></label>
+    <label>Photos <input name="photos" type="number" min="0" max="20" value="2"></label>
+    <label>Story length (words) <input name="story_words" type="number" min="0" max="3000" step="10" value="120"></label>
+    <label>Updates per week <input name="updates_per_week" type="number" min="0" max="7" step="0.5" value="0.5"></label>
+    <label>Followers / audience <input name="followers" type="number" min="0" max="1000000" step="10" value="650"></label>
+    <label>Past campaigns <input name="past_campaigns" type="number" min="0" max="100" value="2"></label>
+    <label>Past success rate (0–1) <input name="past_success_rate" type="number" min="0" max="1" step="0.05" value="0.4"></label>
+    <label>Urgency
+      <select name="urgency"><option value="0">Routine</option><option value="1">Soon</option>
+      <option value="2" selected>Urgent</option><option value="3">Critical</option></select></label>
+    <label>Share channels (0–4) <input name="share_channels" type="number" min="0" max="4" value="1"></label>
+    <label class="check"><input name="has_video" type="checkbox"> Has a short video</label>
+    <label class="check"><input name="matching_sponsor" type="checkbox"> Matching sponsor secured</label>
+    <label class="check"><input name="weekend_launch" type="checkbox"> Launching on a weekend</label>
+  </form>
+
+  <div class="score">
+    <div><span class="big" id="p-reach">–</span><span class="lbl">chance of reaching the goal</span></div>
+    <div><span class="big" id="exp-raised">–</span><span class="lbl">expected amount raised</span></div>
+  </div>
+  <div class="meter"><div id="meter-fill"></div></div>
+
+  <h3>Fixes ranked by predicted gain</h3>
+  <ul id="fixes"></ul>
+  <p class="note">Counterfactual scoring: each fix is applied to your draft and re-scored by the
+  same model. Click a fix to apply it and watch the score move.</p>
+  <button id="publish" type="button">Publish to donor board (simulated)</button>
+</section>
+
+<section class="card" id="board">
+  <h2>2 · Donor board (simulated donations)</h2>
+  <p class="note">Campaigns are ranked by urgency × chance of success, so donor money goes where
+  it is both needed and likely to complete. Matching sponsors double simulated gifts.
+  No real payment is processed in this demo.</p>
+  <div id="campaigns"></div>
+  <p class="note" id="donation-log" aria-live="polite"></p>
+</section>
+
+<section class="card" id="cost">
+  <h2>3 · Why it costs ~nothing to run</h2>
+  <table>
+    <tr><th>Item</th><th>Choice</th><th>Cost / 1,000 active users / month</th></tr>
+    <tr><td>Hosting</td><td>Static page (free tier CDN)</td><td>$0.00</td></tr>
+    <tr><td>ML inference</td><td>18-feature logistic + ridge in the browser</td><td>$0.00</td></tr>
+    <tr><td>Model size</td><td>1.2 KB JSON coefficients</td><td>—</td></tr>
+    <tr><td>Payments (production)</td><td>Processor % fee only on donations raised</td><td>paid from funds raised, not upfront</td></tr>
+  </table>
+  <p class="note">Model: logistic regression + ridge, AUC 0.75 on held-out synthetic campaigns
+  (see the public Kaggle notebook for data generation, baselines, calibration and limits).
+  Training data is synthetic because scraping PetFinder.my is prohibited; the pipeline is
+  built to retrain on consented shelter history before real deployment.</p>
+</section>
+</main>
+<footer>PawFund Coach · PetFinder.my AI Fur Good entry · demo campaigns are fictional</footer>
+<script src="app.js"></script>
+</body>
+</html>

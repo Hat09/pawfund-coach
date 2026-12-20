@@ -1,0 +1,27 @@
+:root{--ink:#1d2733;--mut:#5b6b7a;--acc:#0e7c5b;--acc2:#f2a541;--bg:#f6f8f7;--card:#fff;--line:#dde5e0}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:2rem 1rem 1rem;max-width:980px;margin:auto}
+h1{margin:0;font-size:2.2rem}.tag{font-size:1.05rem;max-width:44rem}.badge{color:var(--acc);font-weight:600}
+main{max-width:980px;margin:auto;padding:0 1rem 2rem;display:grid;gap:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.2rem}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.7rem}
+label{display:grid;gap:.25rem;font-size:.9rem;color:var(--mut)}
+input,select{padding:.5rem;border:1px solid var(--line);border-radius:8px;font-size:1rem;color:var(--ink)}
+label.check{display:flex;align-items:center;gap:.5rem;color:var(--ink)}
+.score{display:flex;gap:2.5rem;flex-wrap:wrap;margin:1.2rem 0 .4rem}
+.big{font-size:2.4rem;font-weight:800;color:var(--acc);display:block}
+.lbl{color:var(--mut);font-size:.9rem}
+.meter{height:12px;background:#e8efec;border-radius:99px;overflow:hidden}
+#meter-fill{height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc));width:0;transition:width .25s}
+#fixes{list-style:none;padding:0;display:grid;gap:.45rem}
+#fixes button{width:100%;text-align:left;padding:.6rem .8rem;border:1px solid var(--line);border-radius:10px;background:#fbfdfc;cursor:pointer;font-size:.98rem}
+#fixes button:hover{border-color:var(--acc)}#fixes .gain{color:var(--acc);font-weight:700;float:right}
+.note{color:var(--mut);font-size:.9rem}
+button#publish,.donate{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:.65rem 1.1rem;font-size:1rem;cursor:pointer}
+#campaigns{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.8rem}
+.camp{border:1px solid var(--line);border-radius:12px;padding:.9rem}
+.camp h4{margin:.1rem 0}.camp .meta{color:var(--mut);font-size:.88rem}
+.bar{height:9px;background:#e8efec;border-radius:99px;overflow:hidden;margin:.5rem 0}
+.bar>div{height:100%;background:var(--acc2)}
+table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid var(--line);padding:.5rem;text-align:left}
+footer{max-width:980px;margin:auto;padding:0 1rem 2rem;color:var(--mut);font-size:.88rem}
